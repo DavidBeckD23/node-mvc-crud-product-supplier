@@ -1,0 +1,128 @@
+<%- include('../partials/header') %>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-search me-2"></i>Tìm kiếm sản phẩm
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="GET" action="/products/search">
+                        <div class="mb-3">
+                            <label for="q" class="form-label">Từ khóa</label>
+                            <input type="text" class="form-control" id="q" name="q" value="<%= searchQuery.q || '' %>"
+                                placeholder="Tên sản phẩm hoặc mô tả">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Danh mục</label>
+                            <input type="text" class="form-control" id="category" name="category"
+                                value="<%= searchQuery.category || '' %>" placeholder="Danh mục sản phẩm">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="mb-3">
+                                    <label for="minPrice" class="form-label">Giá tối thiểu</label>
+                                    <input type="number" class="form-control" id="minPrice" name="minPrice"
+                                        value="<%= searchQuery.minPrice || '' %>" placeholder="0">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="mb-3">
+                                    <label for="maxPrice" class="form-label">Giá tối đa</label>
+                                    <input type="number" class="form-control" id="maxPrice" name="maxPrice"
+                                        value="<%= searchQuery.maxPrice || '' %>" placeholder="999999999">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search me-2"></i>Tìm kiếm
+                            </button>
+                            <a href="/products" class="btn btn-secondary">
+                                <i class="fas fa-list me-2"></i>Xem tất cả
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5>
+                    <i class="fas fa-box me-2"></i>Kết quả tìm kiếm
+                    <% if (products && products.length> 0) { %>
+                        <span class="badge bg-primary">
+                            <%= products.length %> sản phẩm
+                        </span>
+                        <% } %>
+                </h5>
+            </div>
+
+            <% if (products && products.length> 0) { %>
+                <div class="row">
+                    <% products.forEach(product=> { %>
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">
+                                        <i class="fas fa-box me-2"></i>
+                                        <%= product.name %>
+                                    </h6>
+                                    <p class="card-text">
+                                        <i class="fas fa-tag me-2 text-muted"></i>
+                                        <strong>
+                                            <%= product.price.toLocaleString('vi-VN') %> VNĐ
+                                        </strong>
+                                    </p>
+                                    <p class="card-text">
+                                        <i class="fas fa-layer-group me-2 text-muted"></i>
+                                        Số lượng: <span class="badge bg-primary">
+                                            <%= product.quantity %>
+                                        </span>
+                                    </p>
+                                    <p class="card-text">
+                                        <i class="fas fa-truck me-2 text-muted"></i>
+                                        Nhà cung cấp: <%= product.supplierId ? product.supplierId.name : 'Chưa xác định'
+                                            %>
+                                    </p>
+                                    <% if (product.category) { %>
+                                        <p class="card-text">
+                                            <i class="fas fa-tags me-2 text-muted"></i>
+                                            Danh mục: <span class="badge bg-secondary">
+                                                <%= product.category %>
+                                            </span>
+                                        </p>
+                                        <% } %>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <div class="btn-group w-100" role="group">
+                                        <a href="/products/<%= product._id %>" class="btn btn-outline-info btn-sm">
+                                            <i class="fas fa-eye me-1"></i>Xem
+                                        </a>
+                                        <a href="/products/<%= product._id %>/edit"
+                                            class="btn btn-outline-warning btn-sm">
+                                            <i class="fas fa-edit me-1"></i>Sửa
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <% }) %>
+                </div>
+                <% } else { %>
+                    <div class="text-center py-5">
+                        <i class="fas fa-search fa-5x text-muted mb-3"></i>
+                        <h4 class="text-muted">Không tìm thấy sản phẩm nào</h4>
+                        <p class="text-muted">Hãy thử thay đổi từ khóa tìm kiếm</p>
+                    </div>
+                    <% } %>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

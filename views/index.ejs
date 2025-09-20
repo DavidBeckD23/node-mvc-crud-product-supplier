@@ -1,0 +1,95 @@
+<%- include('partials/header') %>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="jumbotron bg-primary text-white p-5 rounded mb-4">
+                <h1 class="display-4">
+                    <i class="fas fa-warehouse me-3"></i>
+                    Chào mừng đến với hệ thống quản lý
+                </h1>
+                <p class="lead">Quản lý nhà cung cấp và sản phẩm một cách hiệu quả</p>
+                <hr class="my-4">
+                <p>Hệ thống được xây dựng với Node.js, Express, MongoDB và Bootstrap</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-truck fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Quản lý nhà cung cấp</h5>
+                    <p class="card-text">Thêm, sửa, xóa và xem danh sách nhà cung cấp</p>
+                    <a href="/suppliers" class="btn btn-primary">
+                        <i class="fas fa-list me-2"></i>Xem danh sách
+                    </a>
+                    <a href="/suppliers/new" class="btn btn-outline-primary ms-2">
+                        <i class="fas fa-plus me-2"></i>Thêm mới
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-box fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">Quản lý sản phẩm</h5>
+                    <p class="card-text">Thêm, sửa, xóa và xem danh sách sản phẩm</p>
+                    <a href="/products" class="btn btn-success">
+                        <i class="fas fa-list me-2"></i>Xem danh sách
+                    </a>
+                    <a href="/products/new" class="btn btn-outline-success ms-2">
+                        <i class="fas fa-plus me-2"></i>Thêm mới
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Thông tin hệ thống
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-server me-2"></i>Backend</h6>
+                            <ul class="list-unstyled">
+                                <li>• Node.js & Express.js</li>
+                                <li>• MongoDB & Mongoose</li>
+                                <li>• MVC Architecture</li>
+                                <li>• RESTful API</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-paint-brush me-2"></i>Frontend</h6>
+                            <ul class="list-unstyled">
+                                <li>• EJS Templates</li>
+                                <li>• Bootstrap 5</li>
+                                <li>• Font Awesome Icons</li>
+                                <li>• Responsive Design</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-tools me-2"></i>Tools</h6>
+                            <ul class="list-unstyled">
+                                <li>• Swagger Documentation</li>
+                                <li>• Express Validator</li>
+                                <li>• Method Override</li>
+                                <li>• Environment Variables</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>

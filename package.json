@@ -1,0 +1,27 @@
+{
+  "name": "node-mvc-crud-product-supplier",
+  "version": "1.0.0",
+  "description": "Node.js MVC CRUD application for managing suppliers and products",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node seed.js"
+  },
+  "keywords": [ "nodejs", "express", "mongodb", "mongoose", "mvc", "crud", "ejs", "bootstrap" ],
+  "author": "MR. HUYNH NAM",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^8.0.3",
+    "ejs": "^3.1.9",
+    "method-override": "^3.0.0",
+    "dotenv": "^16.3.1",
+    "express-validator": "^7.0.1",
+    "swagger-ui-express": "^5.0.0",
+    "swagger-jsdoc": "^6.2.8"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

@@ -1,0 +1,134 @@
+<%- include('../partials/header') %>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">
+                        <i class="fas fa-box me-2"></i>Chi tiết sản phẩm
+                    </h4>
+                    <div>
+                        <a href="/products/<%= product._id %>/edit" class="btn btn-warning btn-sm me-2">
+                            <i class="fas fa-edit me-1"></i>Sửa
+                        </a>
+                        <a href="/products" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-arrow-left me-1"></i>Quay lại
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-box me-2"></i>Tên sản phẩm</h6>
+                            <p class="text-muted">
+                                <%= product.name %>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-tag me-2"></i>Giá sản phẩm</h6>
+                            <p class="text-muted"><strong>
+                                    <%= product.price.toLocaleString('vi-VN') %> VNĐ
+                                </strong></p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-layer-group me-2"></i>Số lượng</h6>
+                            <p class="text-muted">
+                                <span class="badge bg-primary fs-6">
+                                    <%= product.quantity %>
+                                </span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-truck me-2"></i>Nhà cung cấp</h6>
+                            <p class="text-muted">
+                                <a href="/suppliers/<%= product.supplierId._id %>" class="text-decoration-none">
+                                    <%= product.supplierId.name %>
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                    <% if (product.category) { %>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-tags me-2"></i>Danh mục</h6>
+                                <p class="text-muted">
+                                    <span class="badge bg-secondary">
+                                        <%= product.category %>
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-calculator me-2"></i>Tổng giá trị</h6>
+                                <p class="text-muted">
+                                    <strong>
+                                        <%= (product.price * product.quantity).toLocaleString('vi-VN') %> VNĐ
+                                    </strong>
+                                </p>
+                            </div>
+                        </div>
+                        <% } %>
+                            <% if (product.description) { %>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <h6><i class="fas fa-info-circle me-2"></i>Mô tả sản phẩm</h6>
+                                        <p class="text-muted">
+                                            <%= product.description %>
+                                        </p>
+                                    </div>
+                                </div>
+                                <% } %>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h6><i class="fas fa-calendar me-2"></i>Ngày tạo</h6>
+                                            <p class="text-muted">
+                                                <%= new Date(product.createdAt).toLocaleString('vi-VN') %>
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6><i class="fas fa-edit me-2"></i>Ngày cập nhật</h6>
+                                            <p class="text-muted">
+                                                <%= new Date(product.updatedAt).toLocaleString('vi-VN') %>
+                                            </p>
+                                        </div>
+                                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-bar me-2"></i>Thống kê sản phẩm
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <h4 class="text-primary">
+                                <%= product.price.toLocaleString('vi-VN') %>
+                            </h4>
+                            <small class="text-muted">Giá đơn vị (VNĐ)</small>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="text-success">
+                                <%= product.quantity %>
+                            </h4>
+                            <small class="text-muted">Số lượng</small>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="text-center">
+                        <h4 class="text-warning">
+                            <%= (product.price * product.quantity).toLocaleString('vi-VN') %>
+                        </h4>
+                        <small class="text-muted">Tổng giá trị (VNĐ)</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>
